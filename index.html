@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
     <header class="site-header" aria-label="Главная навигация">
       <a class="brand" href="#top">
         <span class="brand-mark"></span>
@@ -54,13 +55,21 @@
             <p class="eyebrow">Источник</p>
             <h2 id="video-title">Видео и маршрут по времени</h2>
             <p class="section-lead">
-              Разметка ниже привязана к локальному файлу и к контрольным кадрам
-              каждые несколько секунд. Встроенный плеер остается рядом с
-              таймлайном, чтобы сцены можно было сверять сразу.
+              Для GitHub Pages видео открывается через YouTube-embed. Локально
+              сайт также умеет проигрывать <code>assets/video/source.mp4</code>, если файл
+              лежит рядом с проектом.
             </p>
           </div>
           <div class="video-shell">
-            <video id="sourceVideo" controls preload="metadata" poster="assets/poster.jpg">
+            <iframe
+              id="youtubePlayer"
+              class="youtube-player"
+              src="https://www.youtube-nocookie.com/embed/VW6YOXjDrmU?rel=0"
+              title="LITTLE NIGHTMARES SONG by JT Music - Obstreperous"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <video id="sourceVideo" class="local-video" controls preload="metadata" poster="assets/poster.jpg">
               <source src="assets/video/source.mp4" type="video/mp4" />
             </video>
           </div>
@@ -75,9 +84,9 @@
           <p class="eyebrow">Вращаемая модель</p>
           <h2 id="model-title">Nowhere как 3D-карта</h2>
           <p>
-            Крути модель мышью или пальцем, приближай колесом и выбирай узлы
-            мира. Центральная Spiral связывает новые главы Little Nightmares III
-            с памятью прошлых мест.
+            Центральная Spiral держит новые главы Little Nightmares III рядом с
+            памятью прошлых мест: руины, фабрика, карнавал, больница, The Maw и
+            Pale City собираются в одну темную орбиту.
           </p>
         </div>
         <div class="model-stage" id="modelStage">
@@ -126,6 +135,26 @@
               <button class="filter-button" data-filter="resident">Residents</button>
               <button class="filter-button" data-filter="memory">Отсылки</button>
             </div>
+          </div>
+          <div class="character-lab" aria-label="3D витрина персонажей">
+            <div class="character-model-stage">
+              <canvas id="characterModelCanvas" aria-label="3D модель персонажа"></canvas>
+              <div class="character-stage-shade" aria-hidden="true"></div>
+            </div>
+            <aside class="character-inspector">
+              <p class="eyebrow">3D персонаж</p>
+              <h3 id="characterModelTitle">Low</h3>
+              <p id="characterModelText">
+                Маска, лук и осторожная поза: Low здесь собран как маленький
+                проводник через Spiral.
+              </p>
+              <figure class="character-inspector-media">
+                <img id="characterModelImage" src="assets/frames/frame_003.jpg" alt="Low" />
+              </figure>
+              <div class="character-model-details" id="characterModelDetails"></div>
+              <div class="character-model-controls" id="characterModelControls"></div>
+              <p class="model-status" id="characterModelStatus">Загрузка модели...</p>
+            </aside>
           </div>
           <div class="character-grid" id="characterGrid"></div>
         </div>
@@ -238,5 +267,6 @@
     <script src="app.js"></script>
     <script src="vendor/three.min.js"></script>
     <script src="map3d.js"></script>
+    <script src="characters3d.js"></script>
   </body>
 </html>

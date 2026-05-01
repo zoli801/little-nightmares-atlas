@@ -445,6 +445,11 @@ function addPlaceArchitecture(THREE, group, type, color) {
     addBox(THREE, group, [0.36, 0.2, 0.2], [0.22, 0.72, 0.22], dark);
     addSphere(THREE, group, [0.5, 0.96, -0.22], 0.22, glow);
     addBox(THREE, group, [0.18, 0.03, 0.55], [1.0, 0.08, 0.22], mid);
+    addBox(THREE, group, [-0.62, 0.7, -0.34], [0.12, 0.38, 0.16], glow);
+    addBox(THREE, group, [-0.4, 0.9, -0.34], [0.54, 0.08, 0.16], glow);
+    addBox(THREE, group, [-0.18, 0.66, -0.34], [0.12, 0.46, 0.16], glow);
+    addBox(THREE, group, [0.72, 0.05, 0.16], [0.16, 0.18, 0.16], dark);
+    addBox(THREE, group, [-0.76, 0.02, 0.48], [0.22, 0.12, 0.18], mid);
   } else if (type === "factory") {
     addBox(THREE, group, [-0.48, 0.25, 0.06], [0.42, 0.9, 0.42], dark);
     addBox(THREE, group, [0.08, 0.42, 0.05], [0.48, 1.26, 0.44], mid);
@@ -452,30 +457,56 @@ function addPlaceArchitecture(THREE, group, type, color) {
     addPipe(THREE, group, color, [-0.12, 0.75, 0.26], 0.42);
     addPipe(THREE, group, color, [0.42, 0.9, -0.18], 0.32);
     addBox(THREE, group, [0, 0.04, 0.56], [1.25, 0.08, 0.14], glow);
+    [-0.42, -0.12, 0.2, 0.52].forEach((x, index) => {
+      addBox(THREE, group, [x, 0.16, 0.58], [0.16, 0.12 + index * 0.02, 0.14], index % 2 ? glow : mid);
+    });
+    addBox(THREE, group, [-0.54, 0.98, -0.18], [0.12, 0.5, 0.12], glow);
+    addBox(THREE, group, [0.54, 1.06, 0.2], [0.1, 0.42, 0.1], glow);
+    addSphere(THREE, group, [0.78, 0.76, 0.32], 0.08, glow);
   } else if (type === "carnevale") {
     addFerrisWheel(THREE, group, color);
     addBox(THREE, group, [-0.52, 0.18, 0.12], [0.46, 0.36, 0.46], dark);
     addCone(THREE, group, [-0.52, 0.52, 0.12], 0.34, 0.46, glow);
     addBox(THREE, group, [0.5, 0.16, 0.18], [0.5, 0.3, 0.5], mid);
     addCone(THREE, group, [0.5, 0.48, 0.18], 0.38, 0.42, dark);
+    [-0.7, -0.36, -0.02, 0.32, 0.66].forEach((x, index) => {
+      addSphere(THREE, group, [x, 0.86 + Math.sin(index) * 0.05, 0.5], 0.045, glow);
+    });
+    addBox(THREE, group, [0.03, 0.32, 0.62], [1.48, 0.04, 0.04], glow);
+    addBox(THREE, group, [-0.04, 0.05, -0.46], [0.86, 0.1, 0.18], dark);
   } else if (type === "institute") {
     addBox(THREE, group, [-0.34, 0.22, 0.12], [0.58, 0.62, 0.48], dark);
     addBox(THREE, group, [0.34, 0.16, -0.16], [0.64, 0.24, 0.78], glow);
     addBox(THREE, group, [0.34, 0.38, -0.16], [0.09, 0.24, 0.86], mid);
     addBox(THREE, group, [0.34, 0.66, -0.16], [0.54, 0.08, 0.54], mid);
     addSphere(THREE, group, [-0.06, 0.74, 0.44], 0.12, glow);
+    [-0.58, -0.34, -0.1].forEach((x) => {
+      addBox(THREE, group, [x, 0.36, 0.38], [0.1, 0.32, 0.04], glow);
+    });
+    addBox(THREE, group, [0.62, 0.06, 0.42], [0.46, 0.07, 0.16], mid);
+    addSphere(THREE, group, [0.42, 0.19, 0.42], 0.09, glow);
   } else if (type === "maw") {
     addBox(THREE, group, [0, 0.48, 0], [1.22, 0.42, 0.52], dark);
     addBox(THREE, group, [0.18, 0.95, 0], [0.18, 1.06, 0.26], glow);
     addBox(THREE, group, [-0.36, 0.82, 0.03], [0.14, 0.78, 0.2], mid);
     addBox(THREE, group, [0.44, 0.18, 0.5], [0.64, 0.12, 0.22], mid);
     addSphere(THREE, group, [-0.5, 0.24, -0.36], 0.14, glow);
+    [-0.5, -0.18, 0.14, 0.46].forEach((x) => {
+      addBox(THREE, group, [x, 0.28, 0.62], [0.18, 0.12, 0.12], glow);
+    });
+    addBox(THREE, group, [-0.08, 0.12, 0.62], [1.16, 0.05, 0.04], glow);
+    addCone(THREE, group, [-0.64, 0.42, 0.08], 0.09, 0.32, dark);
   } else if (type === "city") {
     [-0.55, -0.22, 0.14, 0.48].forEach((x, index) => {
       addBox(THREE, group, [x, 0.25 + index * 0.08, 0.08], [0.22, 0.62 + index * 0.18, 0.26], index % 2 ? glow : dark);
       addBox(THREE, group, [x, 0.48 + index * 0.1, 0.24], [0.14, 0.08, 0.035], glow);
     });
     addBox(THREE, group, [0.02, 0.08, 0.55], [0.44, 0.52, 0.2], mid);
+    [-0.48, -0.12, 0.26, 0.58].forEach((x, index) => {
+      addBox(THREE, group, [x, 0.82 + index * 0.08, -0.12], [0.18, 0.06, 0.035], glow);
+      addBox(THREE, group, [x, 0.96 + index * 0.08, -0.12], [0.12, 0.06, 0.035], glow);
+    });
+    addBox(THREE, group, [-0.02, 0.62, 0.62], [0.32, 0.22, 0.04], glow);
   } else if (type === "tower") {
     addBox(THREE, group, [0, 0.78, 0], [0.38, 1.95, 0.38], dark);
     addBox(THREE, group, [0, 1.88, 0], [0.58, 0.2, 0.58], glow);
@@ -485,6 +516,16 @@ function addPlaceArchitecture(THREE, group, type, color) {
     );
     beam.position.y = 2.0;
     group.add(beam);
+    [0.48, 0.68, 0.88].forEach((radius, index) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(radius, 0.01, 8, 48),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.36 - index * 0.08 }),
+      );
+      ring.position.y = 1.9 + index * 0.1;
+      ring.rotation.x = Math.PI / 2;
+      group.add(ring);
+    });
+    addBox(THREE, group, [0.42, 0.54, 0.36], [0.32, 0.22, 0.04], glow);
   }
 }
 

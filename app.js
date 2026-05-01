@@ -1,7 +1,9 @@
 const video = document.querySelector("#sourceVideo");
+const youtubePlayer = document.querySelector("#youtubePlayer");
 
 const characters = [
   {
+    key: "low",
     name: "Low",
     group: "child",
     image: "assets/frames/frame_003.jpg",
@@ -11,6 +13,7 @@ const characters = [
     tags: ["Low", "лук", "Nowhere", "Spiral"],
   },
   {
+    key: "alone",
     name: "Alone",
     group: "child",
     image: "assets/frames/frame_025.jpg",
@@ -20,6 +23,7 @@ const characters = [
     tags: ["Alone", "гаечный ключ", "кооперация", "выживание"],
   },
   {
+    key: "six",
     name: "Six",
     group: "memory",
     image: "assets/frames/frame_017.jpg",
@@ -29,6 +33,7 @@ const characters = [
     tags: ["Six", "желтый плащ", "The Maw", "память"],
   },
   {
+    key: "mono",
     name: "Mono",
     group: "memory",
     image: "assets/frames/frame_019.jpg",
@@ -38,6 +43,7 @@ const characters = [
     tags: ["Mono", "Pale City", "телевизор", "Signal Tower"],
   },
   {
+    key: "monster-baby",
     name: "Monster Baby",
     group: "resident",
     image: "assets/frames/frame_005.jpg",
@@ -47,6 +53,7 @@ const characters = [
     tags: ["Necropolis", "гигант", "кукла", "погоня"],
   },
   {
+    key: "supervisor",
     name: "The Supervisor",
     group: "resident",
     image: "assets/frames/frame_009.jpg",
@@ -56,6 +63,7 @@ const characters = [
     tags: ["Factory", "надзор", "власть", "камеры"],
   },
   {
+    key: "patients",
     name: "Пациенты и Доктор",
     group: "resident",
     image: "assets/frames/frame_010.jpg",
@@ -65,6 +73,7 @@ const characters = [
     tags: ["больница", "тело", "эксперимент", "страх"],
   },
   {
+    key: "bullies",
     name: "Bullies и школьный мир",
     group: "resident",
     image: "assets/frames/frame_023.jpg",
@@ -74,6 +83,7 @@ const characters = [
     tags: ["School", "фарфор", "стаи", "преследование"],
   },
   {
+    key: "residents",
     name: "Residents",
     group: "resident",
     image: "assets/frames/frame_014.jpg",
@@ -83,6 +93,7 @@ const characters = [
     tags: ["Residents", "погоня", "система", "масштаб"],
   },
   {
+    key: "dark-double",
     name: "Темный двойник",
     group: "memory",
     image: "assets/frames/frame_022.jpg",
@@ -92,6 +103,7 @@ const characters = [
     tags: ["Dark Six", "тень", "зеркало", "кошмар"],
   },
   {
+    key: "thin-man",
     name: "The Thin Man и сигнал",
     group: "memory",
     image: "assets/frames/frame_016.jpg",
@@ -101,6 +113,7 @@ const characters = [
     tags: ["Thin Man", "Signal Tower", "экран", "петля"],
   },
   {
+    key: "visitors",
     name: "Дети-Visitors",
     group: "child",
     image: "assets/frames/frame_021.jpg",
@@ -330,6 +343,8 @@ function renderCharacters(filter = "all") {
     .filter((character) => filter === "all" || character.group === filter)
     .forEach((character) => {
       const card = createElement("article", "character-card");
+      card.tabIndex = 0;
+      card.dataset.character = character.key;
       const tags = character.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
       card.innerHTML = `
         <img src="${character.image}" alt="${character.name}" loading="lazy" />
@@ -340,8 +355,20 @@ function renderCharacters(filter = "all") {
           <div class="tag-row">${tags}</div>
         </div>
       `;
+      card.addEventListener("click", () => selectCharacterModel(character.key));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectCharacterModel(character.key);
+        }
+      });
       grid.append(card);
     });
+}
+
+function selectCharacterModel(key) {
+  window.dispatchEvent(new CustomEvent("atlas:select-character", { detail: { key } }));
+  document.querySelector("#characters")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderScenes() {
@@ -395,9 +422,17 @@ function renderMap(placeKey = "nowhere") {
 }
 
 function seekTo(seconds) {
+  if (youtubePlayer) {
+    const start = Math.max(0, Math.floor(seconds));
+    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/VW6YOXjDrmU?rel=0&start=${start}`;
+  }
   if (!video) return;
-  video.currentTime = seconds;
-  video.pause();
+  try {
+    video.currentTime = seconds;
+    video.pause();
+  } catch {
+    // GitHub Pages использует YouTube iframe, локальный mp4 может отсутствовать.
+  }
 }
 
 function openScene(scene) {
