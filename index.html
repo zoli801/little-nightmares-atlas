@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Obstreperous - Атлас Little Nightmares</title>
+    <meta
+      name="description"
+      content="Интерактивная карта клипа Obstreperous: персонажи, сцены, маршрут и мир Little Nightmares."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Главная навигация">
+      <a class="brand" href="#top">
+        <span class="brand-mark"></span>
+        <span>Obstreperous Atlas</span>
+      </a>
+      <nav>
+        <a href="#video">Видео</a>
+        <a href="#model">3D карта</a>
+        <a href="#characters">Герои</a>
+        <a href="#story">Сцены</a>
+        <a href="#map">Схема</a>
+        <a href="#gallery">Кадры</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">JT Music - Little Nightmares</p>
+          <h1 id="hero-title">Полная картина клипа Obstreperous</h1>
+          <p>
+            Атлас собирает клип в одну сцену: кто появляется в кадре, где
+            происходит действие, как Low и Alone проходят через Nowhere, и какие
+            страхи из прошлых частей возвращаются как память мира.
+          </p>
+          <div class="hero-actions" aria-label="Быстрые переходы">
+            <a class="button primary" href="#model">Открыть 3D карту</a>
+            <a class="button" href="#characters">Смотреть действующих лиц</a>
+          </div>
+        </div>
+        <div class="hero-strip" aria-hidden="true">
+          <img src="assets/frames/frame_003.jpg" alt="" />
+          <img src="assets/frames/frame_017.jpg" alt="" />
+          <img src="assets/frames/frame_025.jpg" alt="" />
+        </div>
+      </section>
+
+      <section class="section video-section" id="video" aria-labelledby="video-title">
+        <div class="section-inner split">
+          <div>
+            <p class="eyebrow">Источник</p>
+            <h2 id="video-title">Видео и маршрут по времени</h2>
+            <p class="section-lead">
+              Разметка ниже привязана к локальному файлу и к контрольным кадрам
+              каждые несколько секунд. Встроенный плеер остается рядом с
+              таймлайном, чтобы сцены можно было сверять сразу.
+            </p>
+          </div>
+          <div class="video-shell">
+            <video id="sourceVideo" controls preload="metadata" poster="assets/poster.jpg">
+              <source src="assets/video/source.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div class="section-inner">
+          <div class="quick-jumps" id="quickJumps" aria-label="Ключевые моменты"></div>
+        </div>
+      </section>
+
+      <section class="model-section" id="model" aria-labelledby="model-title">
+        <div class="model-copy">
+          <p class="eyebrow">Вращаемая модель</p>
+          <h2 id="model-title">Nowhere как 3D-карта</h2>
+          <p>
+            Крути модель мышью или пальцем, приближай колесом и выбирай узлы
+            мира. Центральная Spiral связывает новые главы Little Nightmares III
+            с памятью прошлых мест.
+          </p>
+        </div>
+        <div class="model-stage" id="modelStage">
+          <canvas id="worldModelCanvas" aria-label="3D карта мира клипа"></canvas>
+          <div class="model-vignette" aria-hidden="true"></div>
+          <div class="model-panel">
+            <p class="eyebrow">Выбранный узел</p>
+            <h3 id="modelPlaceTitle">Nowhere</h3>
+            <p id="modelPlaceText">
+              Центр карты: пространство детских страхов, где сцены клипа
+              соединяются как комнаты одного сна.
+            </p>
+            <figure class="model-place-media">
+              <img id="modelPlaceImage" src="assets/frames/frame_017.jpg" alt="Nowhere" />
+            </figure>
+            <div class="model-place-details" id="modelPlaceDetails"></div>
+            <div class="model-controls" aria-label="Управление 3D картой">
+              <button class="model-control active" type="button" data-model-place="nowhere">Nowhere</button>
+              <button class="model-control" type="button" data-model-place="necropolis">Necropolis</button>
+              <button class="model-control" type="button" data-model-place="factory">Factory</button>
+              <button class="model-control" type="button" data-model-place="carnevale">Carnevale</button>
+              <button class="model-control" type="button" data-model-place="institute">Institute</button>
+              <button class="model-control" type="button" data-model-place="maw">The Maw</button>
+              <button class="model-control" type="button" data-model-place="pale-city">Pale City</button>
+              <button class="model-control" type="button" data-model-place="tower">Signal Tower</button>
+            </div>
+            <div class="model-actions">
+              <button class="model-action" type="button" id="resetModel">Сбросить</button>
+              <button class="model-action" type="button" id="toggleSpin">Автовращение</button>
+            </div>
+            <p class="model-status" id="modelStatus">Загрузка 3D сцены...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section characters-section" id="characters" aria-labelledby="characters-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Действующие лица</p>
+              <h2 id="characters-title">Кто есть кто</h2>
+            </div>
+            <div class="filters" aria-label="Фильтр персонажей">
+              <button class="filter-button active" data-filter="all">Все</button>
+              <button class="filter-button" data-filter="child">Дети</button>
+              <button class="filter-button" data-filter="resident">Residents</button>
+              <button class="filter-button" data-filter="memory">Отсылки</button>
+            </div>
+          </div>
+          <div class="character-grid" id="characterGrid"></div>
+        </div>
+      </section>
+
+      <section class="section story-section" id="story" aria-labelledby="story-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Сцена происходящего</p>
+              <h2 id="story-title">Хронология клипа</h2>
+            </div>
+            <p class="compact-note">
+              От холодного карнавала к зеркальному выходу: клип идет не как
+              линейная прогулка, а как круг памяти, где каждый страх пытается
+              вернуть детей в роль послушных игрушек.
+            </p>
+          </div>
+          <div class="scene-track" id="sceneTrack"></div>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map" aria-labelledby="map-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">География кошмара</p>
+              <h2 id="map-title">Схема связей мира</h2>
+            </div>
+            <p class="compact-note">
+              Это не каноничная схема расстояний, а карта связей: как клип
+              соединяет Nowhere, Spiral, новые главы Little Nightmares III и
+              старые места серии.
+            </p>
+          </div>
+          <div class="atlas-layout">
+            <div class="world-map" aria-label="Интерактивная карта">
+              <img class="map-bg" src="assets/portal.jpg" alt="" />
+              <svg class="map-lines" viewBox="0 0 100 62" aria-hidden="true">
+                <path d="M49 30 C 35 18, 25 17, 18 24" />
+                <path d="M49 30 C 60 14, 70 12, 80 19" />
+                <path d="M49 30 C 34 36, 27 43, 19 51" />
+                <path d="M49 30 C 62 39, 72 42, 83 49" />
+                <path d="M49 30 C 45 17, 49 9, 56 8" />
+                <path d="M49 30 C 52 42, 47 53, 39 56" />
+                <path d="M49 30 C 58 25, 66 29, 73 33" />
+                <path d="M49 30 C 38 26, 31 29, 26 34" />
+              </svg>
+              <button class="map-node active" style="--x:49%;--y:48%" data-place="nowhere">Nowhere</button>
+              <button class="map-node" style="--x:17%;--y:39%" data-place="necropolis">Necropolis</button>
+              <button class="map-node" style="--x:81%;--y:31%" data-place="factory">Candy Factory</button>
+              <button class="map-node" style="--x:85%;--y:78%" data-place="carnevale">Carnevale</button>
+              <button class="map-node" style="--x:20%;--y:82%" data-place="institute">Institute</button>
+              <button class="map-node" style="--x:57%;--y:13%" data-place="maw">The Maw</button>
+              <button class="map-node" style="--x:73%;--y:53%" data-place="pale-city">Pale City</button>
+              <button class="map-node" style="--x:39%;--y:89%" data-place="nest">The Nest</button>
+              <button class="map-node" style="--x:26%;--y:55%" data-place="tower">Signal Tower</button>
+            </div>
+            <article class="map-detail" id="mapDetail" aria-live="polite"></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Визуальная сводка</p>
+              <h2 id="gallery-title">Раскадровка</h2>
+            </div>
+            <p class="compact-note">
+              29 кадров по всему ролику: быстрый способ увидеть все переходы,
+              монстров, повторяющиеся цвета и смену масштаба.
+            </p>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <section class="section source-section" aria-labelledby="sources-title">
+        <div class="section-inner">
+          <p class="eyebrow">Основа атласа</p>
+          <h2 id="sources-title">Источники и оговорка</h2>
+          <p>
+            Кадры и сцены взяты из локального видео. Названия Low, Alone,
+            Nowhere, Spiral, Necropolis, Candy Factory, Carnevale, Institute,
+            Monster Baby и Supervisor сверены по официальным материалам Bandai
+            Namco и PlayStation. Старые точки мира добавлены по официальному
+            описанию серии: The Maw, Pale City и Very Little Nightmares.
+          </p>
+          <div class="source-links">
+            <a href="https://en.bandainamcoent.eu/little-nightmares/little-nightmares-iii" target="_blank" rel="noreferrer">Bandai Namco: Little Nightmares III</a>
+            <a href="https://www.playstation.com/en-us/games/little-nightmares-3/" target="_blank" rel="noreferrer">PlayStation: Little Nightmares III</a>
+            <a href="https://en.bandainamcoent.eu/little-nightmares" target="_blank" rel="noreferrer">Bandai Namco: Little Nightmares Universe</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="sceneDialog" class="scene-dialog">
+      <button class="dialog-close" id="dialogClose" aria-label="Закрыть">x</button>
+      <img id="dialogImage" alt="" />
+      <div>
+        <p class="eyebrow" id="dialogMeta"></p>
+        <h3 id="dialogTitle"></h3>
+        <p id="dialogText"></p>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+    <script src="vendor/three.min.js"></script>
+    <script src="map3d.js"></script>
+  </body>
+</html>
